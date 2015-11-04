@@ -1,4 +1,4 @@
-#Combine DatacardBuilder tool
+* #Combine DatacardBuilder tool
 
 
 This tool produces datacards from config files (normally in yaml format).
@@ -12,13 +12,12 @@ This tool produces datacards from config files (normally in yaml format).
 The main configuration file that "unites them all" is e.g. configs/datacard_8TeV_2e2mu.yaml for 2e2mu category.
 
 Each main configuration (per final state) contains sections:
-    *   **category** - name of category
-    *   **functions_and_definitions** - RooWSFactory expresions needed in the card. E.g. MH[125,120,130]
-    *   **setup** - defines common things (again, may contain functions_and_definitions)
-    *   **systematics** - a list of systematicss or pointers to systematics configuration
-    *   **observation** - rate and source (path to tree and selection) of observed events.
-    *   **processes** - contains one subsection per process (ggH, qqZZ)
-
+*   **category** - name of category
+*   **functions_and_definitions** - RooWSFactory expresions needed in the card. E.g. MH[125,120,130]
+*   **setup** - defines common things (again, may contain functions_and_definitions)
+*   **systematics** - a list of systematicss or pointers to systematics configuration
+*   **observation** - rate and source (path to tree and selection) of observed events.
+*   **processes** - contains one subsection per process (ggH, qqZZ)
 
 **functions_and_definitions** can be repeted in 'setup' (**setup-level**), as one of the
 sections at **level-0** (together with 'category', 'observation'...) and under each
