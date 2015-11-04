@@ -36,11 +36,11 @@ Either absolute paths or paths relative to cfg containing 'INSERT' are supported
 ----------------------------------
 ##Running the Card Builder (example)
 ----------------------------------
-1) update your configuration if you like
-2) make sure you have CMSSW environment and HiggsCombination package (we load some RooFit libs from there)
-3) python build_datacard.py --cfg configs/datacard_8TeV_2e2mu.yaml -v 10
-4) the product of the builder are text datacards that point to a RooWorkspace.
-5) Use this cards as you like then
+1 update your configuration if you like
+2 make sure you have CMSSW environment and HiggsCombination package (we load some RooFit libs from there)
+3 python build_datacard.py --cfg configs/datacard_8TeV_2e2mu.yaml -v 10
+4 the product of the builder are text datacards that point to a RooWorkspace.
+5 Use this cards as you like then
 
 
 
