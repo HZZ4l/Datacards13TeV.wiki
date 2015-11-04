@@ -1,4 +1,4 @@
-* #Combine DatacardBuilder tool
+#Combine DatacardBuilder tool
 
 
 This tool produces datacards from config files (normally in yaml format).
@@ -19,6 +19,7 @@ Each main configuration (per final state) contains sections:
 *   **observation** - rate and source (path to tree and selection) of observed events.
 *   **processes** - contains one subsection per process (ggH, qqZZ)
 
+
 **functions_and_definitions** can be repeted in 'setup' (**setup-level**), as one of the
 sections at **level-0** (together with 'category', 'observation'...) and under each
 process (**level-1**).
@@ -36,11 +37,11 @@ Either absolute paths or paths relative to cfg containing 'INSERT' are supported
 ----------------------------------
 ##Running the Card Builder (example)
 ----------------------------------
-1 update your configuration if you like
-2 make sure you have CMSSW environment and HiggsCombination package (we load some RooFit libs from there)
-3 python build_datacard.py --cfg configs/datacard_8TeV_2e2mu.yaml -v 10
-4 the product of the builder are text datacards that point to a RooWorkspace.
-5 Use this cards as you like then
+1. update your configuration if you like
+2. make sure you have CMSSW environment and HiggsCombination package (we load some RooFit libs from there)
+3. python build_datacard.py --cfg configs/datacard_8TeV_2e2mu.yaml -v 10
+4. the product of the builder are text datacards that point to a RooWorkspace.
+5. Use this cards as you like then
 
 
 
@@ -156,10 +157,10 @@ Either absolute paths or paths relative to cfg containing 'INSERT' are supported
 ----------------------------
 ##Presentations and progress
 ----------------------------
-1) Giacomo Ortona 15/10/2015 https://indico.cern.ch/event/439328/session/1/contribution/22/attachments/1164369/1677912/CardDiscussion_15_10_02.pdf
+1. Giacomo Ortona 15/10/2015 https://indico.cern.ch/event/439328/session/1/contribution/22/attachments/1164369/1677912/CardDiscussion_15_10_02.pdf
     * discussion on inputs and division of labour
 
-2) Roko Plestina  28/10/2015 https://indico.cern.ch/event/447076/session/4/contribution/21/attachments/1178146/1704305/datacard_format_and_maker_Oct28.pdf
+2. Roko Plestina  28/10/2015 https://indico.cern.ch/event/447076/session/4/contribution/21/attachments/1178146/1704305/datacard_format_and_maker_Oct28.pdf
     * first prototype of datacards input format and base datacard maker
     * TODO:
         * provide example of mixing 2 signals and 2 backgrounds (or more) with template and analytic shapes
