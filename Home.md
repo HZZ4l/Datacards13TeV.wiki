@@ -12,12 +12,12 @@ This tool produces datacards from config files (normally in yaml format).
 The main configuration file that "unites them all" is e.g. configs/datacard_8TeV_2e2mu.yaml for 2e2mu category.
 
 Each main configuration (per final state) contains sections:
-    -   **category** - name of category
-    -   **functions_and_definitions** - RooWSFactory expresions needed in the card. E.g. MH[125,120,130]
-    -   **setup** - defines common things (again, may contain functions_and_definitions)
-    -   **systematics** - a list of systematicss or pointers to systematics configuration
-    -   **observation** - rate and source (path to tree and selection) of observed events.
-    -   **processes** - contains one subsection per process (ggH, qqZZ)
+    *   **category** - name of category
+    *   **functions_and_definitions** - RooWSFactory expresions needed in the card. E.g. MH[125,120,130]
+    *   **setup** - defines common things (again, may contain functions_and_definitions)
+    *   **systematics** - a list of systematicss or pointers to systematics configuration
+    *   **observation** - rate and source (path to tree and selection) of observed events.
+    *   **processes** - contains one subsection per process (ggH, qqZZ)
 
 
 **functions_and_definitions** can be repeted in 'setup' (**setup-level**), as one of the
@@ -28,9 +28,9 @@ process (**level-1**).
 
 We don't put all the information in a single configuration, but in different fragments like
 systematics.yaml and yield.yaml. To pick-up the info from these files we can simply use syntax e.g.:
-    ---
+
     INSERT(yield.yaml:2e2mu:ggH)
-    ---
+   
 which will pickup the yield for ggH under 2e2mu final state from yileds.yaml!
 Either absolute paths or paths relative to cfg containing 'INSERT' are supported.
 
@@ -155,18 +155,18 @@ Either absolute paths or paths relative to cfg containing 'INSERT' are supported
 
 
 ----------------------------
-Presentations and progress
+##Presentations and progress
 ----------------------------
 1) Giacomo Ortona 15/10/2015 https://indico.cern.ch/event/439328/session/1/contribution/22/attachments/1164369/1677912/CardDiscussion_15_10_02.pdf
-    - discussion on inputs and division of labour
+    * discussion on inputs and division of labour
 
 2) Roko Plestina  28/10/2015 https://indico.cern.ch/event/447076/session/4/contribution/21/attachments/1178146/1704305/datacard_format_and_maker_Oct28.pdf
-    - first prototype of datacards input format and base datacard maker
-    - TODO:
-        - provide example of mixing 2 signals and 2 backgrounds (or more) with template and analytic shapes
-        - reading trees for observation
-        - reading templates from files with histograms
-        - examination of naming convention (tool to analyze datacard)
-        - separating category inputs into files (also systematics into categories related to theory)
+    * first prototype of datacards input format and base datacard maker
+    * TODO:
+        * provide example of mixing 2 signals and 2 backgrounds (or more) with template and analytic shapes
+        * reading trees for observation
+        * reading templates from files with histograms
+        * examination of naming convention (tool to analyze datacard)
+        * separating category inputs into files (also systematics into categories related to theory)
 
 
