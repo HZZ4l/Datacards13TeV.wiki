@@ -30,27 +30,25 @@ We don't put all the information in a single configuration, but in different fra
 systematics.yaml and yield.yaml. To pick-up the info from these files we can simply use syntax e.g.:
 
     INSERT(yield.yaml:2e2mu:ggH)
-   
+
 which will pickup the yield for ggH under 2e2mu final state from yileds.yaml!
 Either absolute paths or paths relative to cfg containing 'INSERT' are supported.
 
-----------------------------------
+
 ##Running the Card Builder (example)
-----------------------------------
+
 1. update your configuration
 2. make sure you have CMSSW environment and HiggsCombination package (we load some RooFit libs from there)
 3. To build e.g. 2e2mu datacard using configuration configs/datacard_8TeV_2e2mu.yaml:
 
     python build_datacard.py --cfg configs/datacard_8TeV_2e2mu.yaml -v 10
-    
+
 4. the product of the builder are text datacards that point to a RooWorkspace.
 5. Use this cards as you like then
 
 
 
----------------------------------
 ##RooWorkspace Factory Instructions
----------------------------------
 
     Process high-level object creation syntax
     Accepted forms of syntax are
@@ -157,19 +155,13 @@ Either absolute paths or paths relative to cfg containing 'INSERT' are supported
 
 
 
-----------------------------
+
 ##Presentations and progress
-----------------------------
-1. Giacomo Ortona 15/10/2015 https://indico.cern.ch/event/439328/session/1/contribution/22/attachments/1164369/1677912/CardDiscussion_15_10_02.pdf
+
+1. [Giacomo Ortona 15/10/2015](https://indico.cern.ch/event/439328/session/1/contribution/22/attachments/1164369/1677912/CardDiscussion_15_10_02.pdf)
     * discussion on inputs and division of labour
 
-2. Roko Plestina  28/10/2015 https://indico.cern.ch/event/447076/session/4/contribution/21/attachments/1178146/1704305/datacard_format_and_maker_Oct28.pdf
+2. [Roko Plestina  28/10/2015](https://indico.cern.ch/event/447076/session/4/contribution/21/attachments/1178146/1704305/datacard_format_and_maker_Oct28.pdf)
     * first prototype of datacards input format and base datacard maker
-    * TODO:
-        * provide example of mixing 2 signals and 2 backgrounds (or more) with template and analytic shapes
-        * reading trees for observation
-        * reading templates from files with histograms
-        * examination of naming convention (tool to analyze datacard)
-        * separating category inputs into files (also systematics into categories related to theory)
 
 
