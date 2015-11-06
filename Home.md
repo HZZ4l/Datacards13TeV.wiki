@@ -164,4 +164,7 @@ Either absolute paths or paths relative to cfg containing 'INSERT' are supported
 2. [Roko Plestina  28/10/2015](https://indico.cern.ch/event/447076/session/4/contribution/21/attachments/1178146/1704305/datacard_format_and_maker_Oct28.pdf)
     * first prototype of datacards input format and base datacard maker
 
+3. [Roko Plestina 06/11/2015](https://indico.cern.ch/event/458253/session/0/contribution/52/attachments/1183074/1713716/datacard_format_and_maker_Nov06.pdf)
+    * first presentation to HZZ4L group
+    * got lots of feedback and suggestions to imporve
 
