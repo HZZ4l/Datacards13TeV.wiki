@@ -1,4 +1,4 @@
-#Combine DatacardBuilder tool
+#Combine Datacard Builder Tool - LegoCards
 
 
 This tool produces datacards from config files (normally in yaml format).
