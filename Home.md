@@ -1,41 +1,83 @@
-#Combine Datacard Builder Tool - LegoCards
+#LegoCards - a datacard maker tool
 
 
-This tool produces datacards from config files (normally in yaml format).
-- to learn some yaml syntax (pretty human readable and easy to learn) go to: https://en.wikipedia.org/wiki/YAML
+This tool produces `combine` datacards from config files (normally in `yaml` format).
+Yaml is a very simple, human readable configuration format.
+[To learn some yaml syntax visit wikipedia!]( https://en.wikipedia.org/wiki/YAML)
 
 
+##The Main Configuration file
 
-##The Main Config file
 
-
-The main configuration file that "unites them all" is e.g. configs/datacard_8TeV_2e2mu.yaml for 2e2mu category.
+The main configuration file that *unites them all* is e.g. `configs/datacard_8TeV_2e2mu.yaml` for `2e2mu` category. With agreement is to have **one config file per event category**.
 
 Each main configuration (per final state) contains sections:
-*   **category** - name of category
-*   **functions_and_definitions** - RooWSFactory expresions needed in the card. E.g. MH[125,120,130]
-*   **setup** - defines common things (again, may contain functions_and_definitions)
-*   **systematics** - a list of systematicss or pointers to systematics configuration
-*   **observation** - rate and source (path to tree and selection) of observed events.
-*   **processes** - contains one subsection per process (ggH, qqZZ)
+-   `category` - name of category (e.g. `2e2mu_UnTagged`, `4e_UnTagged`)
+-   `setup` - defines common things (again, may contain `functions_and_definitions`)
+-   `functions_and_definitions` - RooWSFactory expresions needed in the card. E.g. `MH[125,120,130]`
+-   `systematics` - a list of systematicss or pointers to systematics configuration
+-   `observation` - rate and source (path to tree and selection) of observed events.
+-   `processes` - contains one subsection per process (`ggH`, `qqZZ`,..)
 
+Later we will go to details of each section of our configuration file.
 
-**functions_and_definitions** can be repeted in 'setup' (**setup-level**), as one of the
-sections at **level-0** (together with 'category', 'observation'...) and under each
-process (**level-1**).
+Usually there are many different inputs produced typically by different people
+scattered among different configuration files (*input fragments*) like:
 
-**systematics** can be repeted at level-0 an at level-1 (under each process).
+- `yields.yaml`
+- `systematics.yaml`
+- `shapes_parametrizations.yaml`
 
-We don't put all the information in a single configuration, but in different fragments like
-systematics.yaml and yield.yaml. To pick-up the info from these files we can simply use syntax e.g.:
-
+Therefore, we finally produce one configuration file which picks all the inforamtion
+that is in different fragments using syntax,e.g.
+```
     INSERT(yield.yaml:2e2mu:ggH)
+```
+This particular statement will pickup the yield for `ggH` under `2e2mu` final state from `yields.yaml`:
+```
+    # yields.yaml
+    #-------------
+    2e2mu:
+        ggH  : 0.5
+        qqZZ : 3.1
+        ...
+```
+Either absolute paths or paths **relative to caller-configuration** containing `INSERT` are supported.
+More about `INSERT` command later.
 
-which will pickup the yield for ggH under 2e2mu final state from yileds.yaml!
-Either absolute paths or paths relative to cfg containing 'INSERT' are supported.
+
+###The sections of the Main Configuration
+
+####Section `category`
+
+####Section `setup`
+####Section `functions_and_definitions`
+This section contains a `list` of `RooWorkspace::factory` declarations.
+One can define all variables, functions, process norms and pdfs within this section.
+
+In example:
+
+```
+functions_and_definitions:
+    - MH[125,105,140]
+    - expr::mean('125+0.99*(@0-125)', MH)
+```
+we define `MH` with initial value of 125 and within the range of 105-140,
+and then an expression/formula `mean` which is a function of `MH`.
+
+Section `functions_and_definitions` can be repeted in `setup` (*setup-level*), as one of the
+sections at *level-0* (together with `category`, `observation`, ...) and under each
+process (*level-1*).
+
+####Section `systematics`
+
+Section `systematics` can be repeted at level-0 an at level-1 (under each process).
+
+####Section `processes`
 
 
-##Running the Card Builder (example)
+##Running LegoCards (example)
+
 
 1. update your configuration
 2. make sure you have CMSSW environment and HiggsCombination package (we load some RooFit libs from there)
@@ -164,7 +206,13 @@ Either absolute paths or paths relative to cfg containing 'INSERT' are supported
 2. [Roko Plestina  28/10/2015](https://indico.cern.ch/event/447076/session/4/contribution/21/attachments/1178146/1704305/datacard_format_and_maker_Oct28.pdf)
     * first prototype of datacards input format and base datacard maker
 
-3. [Roko Plestina 06/11/2015](https://indico.cern.ch/event/458253/session/0/contribution/52/attachments/1183074/1713716/datacard_format_and_maker_Nov06.pdf)
-    * first presentation to HZZ4L group
-    * got lots of feedback and suggestions to imporve
+#baz
+[baz](#The Main Configuration file) links to https://github.com/user/repo/wiki/Foo-Bar#wiki-baz
+
+[baz](.#The Main Configuration file) or [baz](./#baz) link to https://github.com/user/repo/wiki/#baz
+
+[baz](./LegoCards - a datacard maker tool#The Main Configuration file) correctly links to https://github.com/user/repo/wiki/Foo-Bar#baz
+
+
+
 
