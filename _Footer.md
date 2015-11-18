@@ -1,1 +1,0 @@
-(c) Roko Plestina, 2015
