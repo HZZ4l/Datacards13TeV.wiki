@@ -49,8 +49,48 @@ More about `INSERT` command later.
 ###The sections of the Main Configuration
 
 ####Section `category`
+This section is a word that defines the name of a category.
+The `category` name will be used as a `bin` name in the text datacard.
+Example:
+
+```
+category: 2e2mu_UnTagged
+```
+
+The value provided must be a string w/o whitespaces like in the example. This is a
+limitation that comes from text datacard format rules.
 
 ####Section `setup`
+In this section we define some common things, like possible names of processes,
+names of reserved sections, replacment words and possibly functions and definitions.
+In the current implementation, this `setup` is only used for the definition
+of common variables and functions within `functions_and_definitions` subsection.
+Usually, the definitions in `setup` are common to multiple categories, so it is
+natural to put it into a separate configuration file and pull it with the `INSERT`
+command.
+
+Example of `setup` section:
+
+```
+setup:
+    words_to_be_replaced: [SQRTS, PROCESS, CATEGORY]
+    reserved_sections:
+        - observation
+        - functions_and_definitions
+        - setup
+        - category
+        - systematics
+        - processes
+
+    process_names: [ggH, qqH, WH, ZH, ttH, ggZZ, qqZZ, zjets]
+
+    functions_and_definitions:
+        #setup level definitions (observables, mass range, lumi,
+        #whatever is common for all cards)
+        - lumi_8[19.712]
+        - MH[125, 105,140]
+```
+
 ####Section `functions_and_definitions`
 This section contains a `list` of `RooWorkspace::factory` declarations.
 One can define all variables, functions, process norms and pdfs within this section.
@@ -62,31 +102,121 @@ functions_and_definitions:
     - MH[125,105,140]
     - expr::mean('125+0.99*(@0-125)', MH)
 ```
+
 we define `MH` with initial value of 125 and within the range of 105-140,
 and then an expression/formula `mean` which is a function of `MH`.
 
-Section `functions_and_definitions` can be repeted in `setup` (*setup-level*), as one of the
+Section `functions_and_definitions` *can* be repeted in `setup` (*setup-level*), as one of the
 sections at *level-0* (together with `category`, `observation`, ...) and under each
 process (*level-1*).
 
 ####Section `systematics`
+In this section we fina a `list` of systematics that concern particular processes.
+The later entry in the list replaces the previos one defined.
+Section `systematics` can be repeted at level-0 and at level-1, i.e. under each process.
 
-Section `systematics` can be repeted at level-0 an at level-1 (under each process).
+Example of systematics:
+
+```
+systematics:
+    - hzz_pdf:
+            type: lnN
+            ggH : 1.026
+            qqH : 1.026
+            WH  : 1.026
+            ZH  : 1.026
+            ttH : 1.026
+            qqZZ: 1.026
+            ggZZ: 1.026
+
+      cms_zz4l_bkg:
+            type : param 0.0 1 [-3,3]
+    - hzz_pdf:
+            type: lnN
+            ggH : 1.033
+```
+In the above example, `hzz_pdf` for ggH will finally be eveluated to `1.033` since
+the later number is considered as an updated value.
+
+
+####Section `observation`
+In this section we provide the information about the observed data.
+Both, `rate` and the `source` of data are defined.
+Example:
+
+```
+observation:
+    rate: 8
+    source:
+        path: inputs/data_observed_8TeV.root/passedEvents
+        selection: (mass2e2mu>105.0 && mass2e2mu<140.0)
+        observables:
+        #the observables names correspond to branches in tree
+        #and are interpreted with RooWSFactory. This list is first to be defined.
+            - mass4l[INSERT(inputs/yields_per_tag_category_13TeV_2e2mu.yaml:mass_range)]
+            #- mass4l
+
+```
+
+
+In `source/observables` subsection one defines a `list` of observables that are
+used in the datacard. This will be evaluated by `RooWSFactory` before any
+`functions_and_definitions`. The names of observables corresponds to branches in tree
+This list is first to be defined. Otherwise, if just the names are provided only
+the branches with given name will be imported, but variables will not be defined
+in the workspace at this stage. To define them, one can use `functions_and_definitions`
+sections later.
+
 
 ####Section `processes`
+This section contains a `dict` of processes with corresponding information:
+- `rate` - expected rate of the process
+- `functions_and_definitions` - to declare additional variables, functions or pdfs used
+   to build a shape or a normalization factor (in form `PROCESS_norm`).
+- `shape` - a definition of a shape, either a `RooWSFactory` form or a histogram
+            `Template::PROCESS_NAME(obs1,obs2,obs3, path/to/file.root/histo_name)`
+- `is_signal` - a flag (1 or 0) to declare signal or background
 
+- `systematics` - (optional) to declare additional systematics for this process
+
+Example:
+
+```
+processes:
+    ggH:
+        is_signal : 1
+        rate : INSERT(inputs/yields_per_tag_category_13TeV_2e2mu.yaml:UnTagged:ggH)
+        functions_and_definitions:
+            #level-1 definitions (process norm, shape parameters, all related
+            #to this process)
+            - expr::ggH_norm('@0',r_2e2mu)
+            - expr::mean_3_8('INSERT(inputs/signal_shape_parametrization_8TeV_2e2mu.yaml:UnTagged:mean)',MH)
+            - expr::sigma_3_8('INSERT(inputs/signal_shape_parametrization_8TeV_2e2mu.yaml:UnTagged:sigma)',MH)
+            - expr::alpha_3_8('0.956',MH)
+            - expr::n_3_8('4.713',MH)
+            - expr::alpha2_3_8('1.377',MH)
+            - expr::n2_3_8('6.2383+(0.318)*(@0-125)',MH)
+        shape : "RooDoubleCB::ggH(mass4l, mean_3_8, sigma_3_8, alpha_3_8, n_3_8, alpha_3_8, n2_3_8)"
+        systematics: #TODO
+            one_extra_sys_ggH: lnN 1.03
+            another_extra_sys_ggH: param 0.0 1 [-3,3]
+
+    qqZZ:
+        is_signal : 0
+        rate : INSERT(inputs/yields_per_tag_category_13TeV_2e2mu.yaml:UnTagged:qqZZ)
+        shape : Template::qqZZ(mass4l, inputs/qqZZ_2e2mu_mass4l.root/m4l_mass4l_105.6_140.6)
+```
 
 ##Running LegoCards (example)
 
-
-1. update your configuration
-2. make sure you have CMSSW environment and HiggsCombination package (we load some RooFit libs from there)
+1. Update your configuration
+2. Make sure you have CMSSW environment and HiggsCombination package (we load some RooFit libs from there)
 3. To build e.g. 2e2mu datacard using configuration configs/datacard_8TeV_2e2mu.yaml:
 
     python build_datacard.py --cfg configs/datacard_8TeV_2e2mu.yaml -v 10
 
-4. the product of the builder are text datacards that point to a RooWorkspace.
-5. Use this cards as you like then
+4. The product of the builder are text datacards that point to a RooWorkspace.
+5. Use this cards as you like: with `combineCards.py`, `text2workspace.py`, `combine` ...
 
 
 
@@ -197,7 +327,6 @@ Section `systematics` can be repeted at level-0 an at level-1 (under each proces
 
 
 
-
 ##Presentations and progress
 
 1. [Giacomo Ortona 15/10/2015](https://indico.cern.ch/event/439328/session/1/contribution/22/attachments/1164369/1677912/CardDiscussion_15_10_02.pdf)
@@ -206,13 +335,6 @@ Section `systematics` can be repeted at level-0 an at level-1 (under each proces
 2. [Roko Plestina  28/10/2015](https://indico.cern.ch/event/447076/session/4/contribution/21/attachments/1178146/1704305/datacard_format_and_maker_Oct28.pdf)
     * first prototype of datacards input format and base datacard maker
 
-#baz
-[baz](#The Main Configuration file) links to https://github.com/user/repo/wiki/Foo-Bar#wiki-baz
-
-[baz](.#The Main Configuration file) or [baz](./#baz) link to https://github.com/user/repo/wiki/#baz
-
-[baz](./LegoCards - a datacard maker tool#The Main Configuration file) correctly links to https://github.com/user/repo/wiki/Foo-Bar#baz
-
-
-
+3.  [Roko Plestina  06/11/2015](https://indico.cern.ch/event/458253/session/0/contribution/52/attachments/1183074/1713893/datacard_format_and_maker_Nov06.pdf)
+    * update on format and usage of card maker LegoCards
 
