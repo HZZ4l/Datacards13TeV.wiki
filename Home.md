@@ -208,6 +208,14 @@ processes:
 ```
 
 ##Running LegoCards (example)
+Before running make sure you have installed yaml:
+
+```
+    wget http://pyyaml.org/download/pyyaml/PyYAML-3.11.tar.gz
+    tar -xzvvf PyYAML-3.11.tar.gz
+    cd PyYAML-3.11
+    python setup.py install --user
+```
 
 1. Update your configuration
 2. Make sure you have CMSSW environment and HiggsCombination package (we load some RooFit libs from there)
@@ -337,4 +345,10 @@ processes:
 
 3.  [Roko Plestina  06/11/2015](https://indico.cern.ch/event/458253/session/0/contribution/52/attachments/1183074/1713893/datacard_format_and_maker_Nov06.pdf)
     * update on format and usage of card maker LegoCards
+
+4.  [Roko Plestina  20/11/2015](https://indico.cern.ch/event/458282/session/0/contribution/45/attachments/1191827/1730442/datacard_format_and_maker_Nov20.pdf)
+    * update on systematics treatment
+
+5.  [Roko Plestina  04/12/2015](https://indico.cern.ch/event/464673/session/0/contribution/73/attachments/1199920/1745541/datacard_format_and_maker_Dec04.pdf)
+    * update on usage of GitLab repository
 
